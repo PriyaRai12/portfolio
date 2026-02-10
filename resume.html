@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- Footer CSS -->
+  <link href="style.css" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%) !important;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      color: #fff !important;
+      font-weight: 800 !important;
+      font-size: 1.8rem !important;
+      letter-spacing: 1px;
+    }
+
+    .navbar-nav .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #34b7a7 !important;
+    }
+    
+    .social-icons {
+      position: absolute;
+      top: 50%;
+      right: 30px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 10;
+    }
+
+    .social-icons a {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 12px;
+      border-radius: 50%;
+      font-size: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .social-icons a:hover {
+      background: #34b7a7;
+      color: #fff;
+      transform: scale(1.15);
+    }
+
+    .resume-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 25px;
+      padding: 45px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255,255,255,0.5);
+      animation: slideUp 0.8s ease-out;
+      margin: 30px 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: #667eea;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      margin-bottom: 15px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #667eea;
+      letter-spacing: 0.5px;
+    }
+
+    p, ul {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    ul {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      transition: all 0.3s ease;
+    }
+
+    li:hover {
+      padding-left: 5px;
+      color: #667eea;
+    }
+
+    a {
+      text-decoration: none;
+      color: #667eea;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      color: #34b7a7;
+      text-decoration: underline;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .resume-card {
+        padding: 30px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      h3 {
+        font-size: 1rem;
+      }
+
+      .navbar-brand {
+        font-size: 1.5rem !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .resume-card {
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+      }
+
+      p, ul {
+        font-size: 0.9rem;
+      }
+
+      .subtitle {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-light sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="#">Priya</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-2">
+        <li class="nav-item"><a class="nav-link fs-5" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link fs-5" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link fs-5 active" href="resume.html">Resume</a></li>
+        <li class="nav-item"><a class="nav-link fs-5" href="document.html">Document</a></li>
+        <li class="nav-item"><a class="nav-link fs-5" href="contact.html">Contact</a></li>
+            <li class="nav-item ms-3">
+          <a class="nav-link fs-4" href="https://www.linkedin.com/in/priya-rai-90a46b360" target="_blank">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link fs-4" href="https://github.com/PriyaRai12" target="_blank">
+            <i class="bi bi-github"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Resume Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="resume-card">
+
+      <!-- Header -->
+      <h1>Priya Rai</h1>
+      <div class="subtitle">WEB DEVELOPER</div>
+      <hr>
+
+      <div class="row">
+
+        <!-- Left Column -->
+        <div class="col-md-6">
+
+          <div class="section">
+            <h3>Summary</h3>
+            <p>
+              Dynamic and highly motivated BCA graduate with a strong foundation
+              in software development and web technologies. Skilled in building
+              responsive and user-friendly websites.
+            </p>
+          </div>
+
+          <div class="section">
+            <h3>Projects</h3>
+            <p><strong>Calculator</strong><br>
+              <a href="https://priyarai12.github.io/Calc/" target="_blank">
+                priyarai12.github.io/Calc
+              </a>
+            </p>
+
+            <p><strong>Snake Game</strong><br>
+              <a href="https://github.com/PriyaRai12/snake_Game.git" target="_blank">
+                github.com/PriyaRai12/snake_Game
+              </a>
+            </p>
+          </div>
+
+          <div class="section">
+            <h3>Contact</h3>
+            <p>📧 priyarai16082005@gmail.com</p>
+            <p>📞 8932854940</p>
+            <p>📍 Ghazipur, UP</p>
+            <p>🔗 <a href="https://linkedin.com/in/priya-rai-90a46b360" target="_blank">LinkedIn</a></p>
+            <p>💻 <a href="https://github.com/PriyaRai12" target="_blank">GitHub</a></p>
+          </div>
+
+          <div class="section">
+            <h3>Languages</h3>
+            <p>English<br>Hindi</p>
+          </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-md-6">
+
+          <div class="section">
+            <h3>Experience</h3>
+            <p><strong>Fresher (BCA Student)</strong><br>Sep 2022 – Present</p>
+          </div>
+
+          <div class="section">
+            <h3>Education</h3>
+            <p><strong>BCA</strong><br>Harish Chandra P G College, Varanasi</p>
+            <p><strong>12th</strong><br>S.M. National Inter College</p>
+            <p><strong>10th</strong><br>M N B Kotwa Narayanpur, Ballia</p>
+          </div>
+
+          <div class="section">
+            <h3>Skills</h3>
+            <ul>
+              <li>C</li>
+              <li>C++</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Java</li>
+              <li>MySQL</li>
+              <li>Python</li>
+              <li>MS Excel</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <!-- About Section -->
+      <div>
+        <h5>About Me</h5>
+        <p>I'm a passionate full-stack web developer dedicated to creating beautiful, responsive, and functional websites. Let's bring your ideas to life!</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/priya-rai-90a46b360" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/PriyaRai12" title="GitHub"><i class="bi bi-github"></i></a>
+          <!-- <a href="https://twitter.com" title="Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="https://instagram.com" title="Instagram"><i class="bi bi-instagram"></i></a> -->
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="document.html">Documents</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h5>Get In Touch</h5>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="bi bi-geo-alt"></i>
+            <p>Lucknow, India</p>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-envelope"></i>
+            <p><a href="priyarai16082005@gmail.com" style="color: #bdc3c7; text-decoration: none;">priyarai1608200@gmail.com</a></p>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-telephone"></i>
+            <p><a href="tel:+1234567890" style="color: #bdc3c7; text-decoration: none;">+1 893 285 4940</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Priya's Portfolio. All rights reserved.</p>
+      <p class="credits">Designed & Developed by <a href="#">Priya Rai</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
